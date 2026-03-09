@@ -50,7 +50,7 @@ export default function PetCard({ pet }: { pet: Pet }) {
             <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
               {pet.name}
               {pet.rating >= 4.8 && (
-                <BadgeCheck className="h-5 w-5 text-accent-500 shrink-0" title="Verified Trusted Source" />
+                <BadgeCheck className="h-5 w-5 text-accent-500 shrink-0" />
               )}
             </h3>
             <p className="text-sm font-medium text-brand-600 dark:text-brand-400 mt-1">{pet.breed}</p>
