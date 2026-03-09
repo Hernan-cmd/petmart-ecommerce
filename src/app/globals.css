@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Minimalist Pastel E-Commerce Palette */
+  --color-brand-50: #fdfbf7;   /* Cream Background */
+  --color-brand-100: #f6efe6;
+  --color-brand-200: #eadecd;
+  --color-brand-300: #dcc4ae;
+  --color-brand-400: #cfaa8d;  /* Sand/Beige tones */
+  --color-brand-500: #c18c6e;  
+  --color-brand-600: #b17255;
+  --color-brand-700: #935a44;
+  --color-brand-800: #784a39;
+  --color-brand-900: #603d30;
+  
+  --color-mint-50: #f2fbf7;
+  --color-mint-100: #e1f5eb;
+  --color-mint-200: #c3eadd;
+  --color-mint-300: #96d8c6;
+  --color-mint-400: #62bfab;
+  --color-mint-500: #42a490;  /* Pastel Mint Primary Button */
+  --color-mint-600: #318375;
+  --color-mint-700: #2a695f;
+  
+  --color-salmon-50: #fef6f6;
+  --color-salmon-100: #feeae9;
+  --color-salmon-200: #fdd5d2;
+  --color-salmon-300: #fbb7b2;
+  --color-salmon-400: #f78d85;
+  --color-salmon-500: #f2685d;  /* Pastel Salmon Accents / Discounts */
+  --color-salmon-600: #df4438;
+  --color-salmon-700: #bc3429;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #fdfbf7;     /* brand-50 */
+    --foreground: #2d3748;     /* slate-800 softer text */
+    
+    --card: #ffffff;
+    --card-foreground: #2d3748;
+    
+    --popover: #ffffff;
+    --popover-foreground: #2d3748;
+    
+    --primary: #42a490;        /* mint-500 */
+    --primary-foreground: #ffffff;
+    
+    --secondary: #feeae9;      /* salmon-100 */
+    --secondary-foreground: #df4438; /* salmon-600 */
+    
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+    
+    --accent: #f2685d;        /* salmon-500 for alerts/prices */
+    --accent-foreground: #ffffff;
+    
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+
+    --border: #f6efe6;        /* brand-100 softer borders */
+    --input: #f6efe6;
+    --ring: #42a490;
+
+    --radius: 1.5rem;         /* highly rounded corners */
+  }
+
+  .dark {
+    --background: #1a202c;
+    --foreground: #f7fafc;
+    
+    --card: #2d3748;
+    --card-foreground: #f7fafc;
+    
+    --popover: #2d3748;
+    --popover-foreground: #f7fafc;
+    
+    --primary: #62bfab;
+    --primary-foreground: #1a202c;
+    
+    --secondary: #4a5568;
+    --secondary-foreground: #f7fafc;
+    
+    --muted: #4a5568;
+    --muted-foreground: #a0aec0;
+    
+    --accent: #f78d85;
+    --accent-foreground: #1a202c;
+    
+    --destructive: #fc8181;
+    --destructive-foreground: #1a202c;
+    
+    --border: #4a5568;
+    --input: #4a5568;
+    --ring: #62bfab;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-[var(--border)];
+  }
+  body {
+    @apply bg-[var(--background)] text-[var(--foreground)] font-sans antialiased;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 dark:bg-slate-700 rounded-full hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors;
+}
+
+html {
+  scroll-behavior: smooth;
 }
