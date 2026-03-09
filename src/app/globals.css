@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Force manual dark mode instead of OS preference, effectively locking light mode by default */
+@custom-variant dark (&:is(.dark *));
+
 @theme {
   /* Minimalist Pastel E-Commerce Palette */
   --color-brand-50: #fdfbf7;   /* Cream Background */
