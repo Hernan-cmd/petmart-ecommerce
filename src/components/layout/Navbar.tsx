@@ -58,14 +58,184 @@ export default function Navbar() {
       </div>
       
       {/* Secondary Categories Nav (Desktop) */}
-      <div className="hidden lg:block border-t border-brand-100 dark:border-slate-800 bg-white dark:bg-slate-950">
+      <div className="hidden lg:block border-t border-brand-100 dark:border-slate-800 bg-white dark:bg-slate-950 relative">
          <div className="container mx-auto px-4 h-12 flex items-center gap-8 text-sm font-bold text-slate-600 dark:text-slate-300">
-            <Link href="/ofertas" className="text-salmon-500 hover:text-salmon-600 flex items-center gap-1">🔥 Ofertas</Link>
+            <Link href="/ofertas" className="text-salmon-500 hover:text-salmon-600 flex items-center gap-1 h-full">🔥 Ofertas del Día</Link>
             <div className="h-4 w-px bg-brand-200"></div>
-            <Link href="/perros" className="hover:text-mint-600 transition-colors">🐶 Perros</Link>
-            <Link href="/gatos" className="hover:text-mint-600 transition-colors">🐱 Gatos</Link>
-            <Link href="/marcas" className="hover:text-mint-600 transition-colors">Marcas Destacadas</Link>
-            <Link href="/juguetes" className="hover:text-mint-600 transition-colors">Juguetes</Link>
+            
+            {/* Mega Menu Perros */}
+            <div className="relative group/nav-dog h-full flex items-center">
+               <Link href="/perros" className="hover:text-mint-600 transition-colors py-3 flex items-center gap-1">🐶 Perros <span className="text-[10px]">▼</span></Link>
+               
+               {/* Dropdown Content */}
+               <div className="absolute top-full left-0 w-[600px] bg-white dark:bg-slate-900 border border-brand-100 dark:border-slate-800 shadow-2xl rounded-b-2xl p-8 hidden group-hover/nav-dog:grid grid-cols-3 gap-8 z-50">
+                  <div>
+                     <h4 className="font-extrabold text-slate-800 dark:text-white mb-4 text-base border-b border-brand-100 dark:border-slate-800 pb-2">Alimentos</h4>
+                     <ul className="space-y-3 font-medium text-slate-500 text-sm">
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Alimento Seco</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Alimento Húmedo</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Dietas Veterinarias</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Comida para Cachorros</Link></li>
+                     </ul>
+                  </div>
+                  <div>
+                     <h4 className="font-extrabold text-slate-800 dark:text-white mb-4 text-base border-b border-brand-100 dark:border-slate-800 pb-2">Snacks</h4>
+                     <ul className="space-y-3 font-medium text-slate-500 text-sm">
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Huesos y Masticables</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Galletas Suaves</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Snacks Dentales</Link></li>
+                     </ul>
+                  </div>
+                  <div>
+                     <h4 className="font-extrabold text-slate-800 dark:text-white mb-4 text-base border-b border-brand-100 dark:border-slate-800 pb-2">Juguetes y Accesorios</h4>
+                     <ul className="space-y-3 font-medium text-slate-500 text-sm">
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Peluches</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Juguetes Interactivos</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Correas y Arneses</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Camas</Link></li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+
+            {/* Mega Menu Gatos */}
+            <div className="relative group/nav-cat h-full flex items-center">
+               <Link href="/gatos" className="hover:text-mint-600 transition-colors py-3 flex items-center gap-1">🐱 Gatos <span className="text-[10px]">▼</span></Link>
+               
+               <div className="absolute top-full left-0 w-[600px] bg-white dark:bg-slate-900 border border-brand-100 dark:border-slate-800 shadow-2xl rounded-b-2xl p-8 hidden group-hover/nav-cat:grid grid-cols-3 gap-8 z-50">
+                  <div>
+                     <h4 className="font-extrabold text-slate-800 dark:text-white mb-4 text-base border-b border-brand-100 dark:border-slate-800 pb-2">Alimentos</h4>
+                     <ul className="space-y-3 font-medium text-slate-500 text-sm">
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Alimento Seco</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Alimento Húmedo (Pouch)</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Control de Bolas de Pelo</Link></li>
+                     </ul>
+                  </div>
+                  <div>
+                     <h4 className="font-extrabold text-slate-800 dark:text-white mb-4 text-base border-b border-brand-100 dark:border-slate-800 pb-2">Arenas y Baños</h4>
+                     <ul className="space-y-3 font-medium text-slate-500 text-sm">
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Arena Aglutinante</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Cajas de Arena Cerradas</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Eliminadores de Olores</Link></li>
+                     </ul>
+                  </div>
+                  <div>
+                     <h4 className="font-extrabold text-slate-800 dark:text-white mb-4 text-base border-b border-brand-100 dark:border-slate-800 pb-2">Arboles y Camas</h4>
+                     <ul className="space-y-3 font-medium text-slate-500 text-sm">
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Rascadores</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Torres Multinivel</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Camas Cueva</Link></li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+
+            {/* Mega Menu Otros Animales */}
+            <div className="relative group/nav-other h-full flex items-center">
+               <Link href="/otras-mascotas" className="hover:text-mint-600 transition-colors py-3 flex items-center gap-1">Otros Animales <span className="text-[10px]">▼</span></Link>
+               
+               <div className="absolute top-full left-1/2 -translate-x-1/2 w-[800px] bg-white dark:bg-slate-900 border border-brand-100 dark:border-slate-800 shadow-2xl rounded-b-2xl p-8 hidden group-hover/nav-other:grid grid-cols-4 gap-8 z-50">
+                  <div>
+                     <h4 className="font-extrabold text-slate-800 dark:text-white mb-4 text-base border-b border-brand-100 dark:border-slate-800 pb-2">Animal Pequeño</h4>
+                     <ul className="space-y-3 font-medium text-slate-500 text-sm">
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Conejo</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Hámster</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Hurón</Link></li>
+                     </ul>
+                  </div>
+                  <div>
+                     <h4 className="font-extrabold text-slate-800 dark:text-white mb-4 text-base border-b border-brand-100 dark:border-slate-800 pb-2">Aves</h4>
+                     <ul className="space-y-3 font-medium text-slate-500 text-sm">
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Loros</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Canarios</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Jaulas</Link></li>
+                     </ul>
+                  </div>
+                  <div>
+                     <h4 className="font-extrabold text-slate-800 dark:text-white mb-4 text-base border-b border-brand-100 dark:border-slate-800 pb-2">Peces</h4>
+                     <ul className="space-y-3 font-medium text-slate-500 text-sm">
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Peces de Agua Dulce</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Acuarios y Filtros</Link></li>
+                     </ul>
+                  </div>
+                  <div>
+                     <h4 className="font-extrabold text-slate-800 dark:text-white mb-4 text-base border-b border-brand-100 dark:border-slate-800 pb-2">Reptiles</h4>
+                     <ul className="space-y-3 font-medium text-slate-500 text-sm">
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Tortugas</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Terrarios</Link></li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+
+            {/* Mega Menu Farmacia */}
+            <div className="relative group/nav-pharmacy h-full flex items-center">
+               <Link href="/farmacia" className="hover:text-mint-600 transition-colors py-3 flex items-center gap-1">Farmacia y Salud <span className="text-[10px]">▼</span></Link>
+               
+               <div className="absolute top-full left-1/2 -translate-x-1/2 w-[600px] bg-white dark:bg-slate-900 border border-brand-100 dark:border-slate-800 shadow-2xl rounded-b-2xl p-8 hidden group-hover/nav-pharmacy:grid grid-cols-2 gap-12 z-50">
+                  <div>
+                     <h4 className="font-extrabold text-slate-800 dark:text-white mb-4 text-base border-b border-brand-100 dark:border-slate-800 pb-2">Farmacia Perros</h4>
+                     <ul className="space-y-3 font-medium text-slate-500 text-sm">
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Receta: Pulgas y Garrapatas</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Prevención del Gusano del Corazón</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Alivio para Alergias</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Problemas de Piel y Oído</Link></li>
+                     </ul>
+                  </div>
+                  <div>
+                     <h4 className="font-extrabold text-slate-800 dark:text-white mb-4 text-base border-b border-brand-100 dark:border-slate-800 pb-2">Farmacia Gatos</h4>
+                     <ul className="space-y-3 font-medium text-slate-500 text-sm">
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Receta: Pulgas y Garrapatas</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Desparasitantes</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Cuidado Urinario y Riñones</Link></li>
+                        <li><Link href="#" className="hover:text-mint-600 transition-colors">Estrés y Ansiedad</Link></li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+
+            {/* Mega Menu Marcas Top (Catalogue Mock) */}
+            <div className="relative group/nav-brands h-full flex items-center">
+               <Link href="/marcas" className="hover:text-mint-600 transition-colors py-3 flex items-center gap-1">Marcas Top <span className="text-[10px]">▼</span></Link>
+               
+               <div className="absolute top-full right-0 w-[700px] bg-white dark:bg-slate-900 border border-brand-100 dark:border-slate-800 shadow-2xl rounded-b-2xl p-8 hidden group-hover/nav-brands:grid grid-cols-3 gap-8 z-50">
+                  <div className="col-span-1">
+                     <h4 className="font-extrabold text-slate-800 dark:text-white mb-4 text-base border-b border-brand-100 dark:border-slate-800 pb-2">Destacadas</h4>
+                     <ul className="space-y-4 font-bold text-slate-500 text-sm">
+                        <li><Link href="#" className="flex items-center gap-2 hover:text-salmon-500 transition-colors">🔴 KONG</Link></li>
+                        <li><Link href="#" className="flex items-center gap-2 hover:text-blue-600 transition-colors">🔵 Purina Pro Plan</Link></li>
+                        <li><Link href="#" className="flex items-center gap-2 hover:text-red-600 transition-colors">👑 Royal Canin</Link></li>
+                        <li><Link href="#" className="flex items-center gap-2 hover:text-green-600 transition-colors">🛡️ Bravecto</Link></li>
+                        <li><Link href="#" className="flex items-center gap-2 hover:text-orange-500 transition-colors">🐾 Acana</Link></li>
+                     </ul>
+                  </div>
+                  <div className="col-span-2 bg-brand-50 dark:bg-slate-950 p-6 rounded-2xl border border-brand-100 dark:border-slate-800">
+                     <h4 className="font-extrabold text-slate-800 dark:text-white mb-4 text-sm flex items-center justify-between">
+                        Muestra de Catálogo <span className="text-xs bg-salmon-100 text-salmon-600 px-2 py-0.5 rounded-md">15% Off Semanal</span>
+                     </h4>
+                     <div className="grid grid-cols-2 gap-4">
+                        <Link href="/producto/prod_001" className="bg-white dark:bg-slate-900 border border-brand-100 dark:border-slate-800 p-3 rounded-xl flex items-center gap-3 hover:border-mint-300 transition-colors">
+                           <div className="h-12 w-12 bg-brand-50 rounded-lg flex-shrink-0 flex items-center justify-center overflow-hidden">
+                              <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?q=80&w=100&auto=format&fit=crop" alt="Food" className="h-full object-cover" />
+                           </div>
+                           <div>
+                              <p className="text-xs font-bold text-slate-800 dark:text-white leading-tight mb-1">Royal Canin Maxi Adult</p>
+                              <p className="text-xs font-extrabold text-salmon-500">$65.990</p>
+                           </div>
+                        </Link>
+                        <Link href="/producto/prod_003" className="bg-white dark:bg-slate-900 border border-brand-100 dark:border-slate-800 p-3 rounded-xl flex items-center gap-3 hover:border-mint-300 transition-colors">
+                           <div className="h-12 w-12 bg-brand-50 rounded-lg flex-shrink-0 flex items-center justify-center overflow-hidden">
+                              <img src="https://images.unsplash.com/photo-1548681528-6a5c45b66b42?q=80&w=100&auto=format&fit=crop" alt="Cat Food" className="h-full object-cover" />
+                           </div>
+                           <div>
+                              <p className="text-xs font-bold text-slate-800 dark:text-white leading-tight mb-1">Purina Pro Plan Cat</p>
+                              <p className="text-xs font-extrabold text-salmon-500">$28.890</p>
+                           </div>
+                        </Link>
+                     </div>
+                  </div>
+               </div>
+            </div>
          </div>
       </div>
     </header>
